@@ -10,7 +10,7 @@ numerical_result_summary: 1 page, 1 image slot (`hero-image`), 1 API route (`POS
 
 - `*.html` — The site's pages: `The Stronghold.dc.html`, the landing page, and `index.html`, which redirects to it.
 - `*.js` — The scripts: `support.js`, the generated runtime that renders the `.dc.html` page; `image-slot.js`, the image-slot component; and `server.js`, the Express server `npm start` runs, which serves the 7 files in its `PUBLIC_FILES` list, the landing page at `/` and `POST /api/subscribe`, and 404s every other path (`.env`, `.private/`, the sign-up list).
-- `test/` — The server's tests (`npm test`): `test/server/static-files.test.js` checks the public files are served byte for byte and secret or private paths get a 404.
+- `test/` — The tests (`npm test`): `test/server/static-files.test.js` checks the server serves the public files byte for byte and 404s secret or private paths; `test/live/github-pages.test.js`, skipped unless `LIVE_SITE_URL` is set, opens the live site in the owner's Chrome (DevTools port `LIVE_CHROME_PORT`, default 9222), checks GitHub Pages serves the home page and 404s `.env`, `.private/` and `subscribers.json`, and saves a screenshot and `result.json` to `.private/live-captures/`.
 - `*.json` — Data and package files: `.image-slots.state.json`, the hero slot's saved image and crop; `package.json` and `package-lock.json`, the server's Express dependency.
 - `Bird Formation.png` — The hero photograph, geese flying in a V over hills at sunrise; the hero slot holds a 1200-pixel WebP copy of it.
 - `The Stronghold screenshot.webp` — A screenshot of the landing page with that photograph in its hero slot.
